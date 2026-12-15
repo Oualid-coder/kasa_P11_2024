@@ -55,7 +55,7 @@ Le routage utilise `HashRouter` : les chemins sont placés après `#` dans l'URL
 
 ## Prérequis
 
-- Node.js et npm (aucune version imposée dans `package.json`).
+- Node.js et npm.
 
 ## Installation
 
@@ -71,20 +71,3 @@ npm install
 npm start         # serveur de développement
 npm run build     # build de production dans build/
 ```
-
-## Tests
-
-Le script `npm test` (`react-scripts test`) est présent et les bibliothèques Testing Library sont déclarées, mais le dépôt ne contient aucun fichier de test.
-
-## Variables d'environnement
-
-Aucune.
-
-## Déploiement / CI
-
-Aucune configuration de déploiement ni d'intégration continue dans le dépôt.
-
-## Points à confirmer
-
-- `public/index.html` référence `favicon.ico`, `logo192.png` et `manifest.json`, qui ne sont pas présents dans `public/`.
-- Dans `Rate.js`, les noms des imports d'étoiles sont inversés par rapport aux noms de fichiers (`emptyStar` importe `startRempli.png` et inversement) ; le rendu réel des notes est à vérifier à l'écran.
