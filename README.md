@@ -1,69 +1,73 @@
-Projet 11 KASA OC
+# Kasa
 
-# Getting Started with Create React App
+Application web de consultation d'annonces de location de logements, réalisée avec React. Projet de formation OpenClassrooms (projet 11).
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+L'application est entièrement côté client : les annonces sont lues depuis un fichier JSON local, sans API ni base de données.
 
+## Fonctionnalités
 
-### `npm start`
+- **Accueil** : bannière et galerie de cartes, une par logement (20 logements dans le jeu de données).
+- **Fiche logement** : carrousel de photos en boucle avec compteur (flèches masquées s'il n'y a qu'une photo), titre, localisation, tags, hôte, note sur 5 étoiles, description et équipements dans des panneaux dépliables.
+- **À propos** : panneaux dépliables alimentés par un fichier JSON.
+- **Page d'erreur** pour toute route inconnue ; un identifiant de logement inexistant redirige vers cette page.
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+## Stack
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+| Élément | Version (package.json) |
+|---|---|
+| React / React DOM | ^18.3.1 |
+| React Router DOM | ^6.26.2 |
+| react-scripts (Create React App) | 5.0.1 |
+| Sass | ^1.79.4 |
 
-### `npm test`
+Les icônes Font Awesome 6.3.0 sont chargées par CDN dans `public/index.html`. Les photos des logements sont des URL externes référencées dans le jeu de données.
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+## Architecture
 
-### `npm run build`
+```
+.
+├── public/
+│   └── index.html            # Gabarit HTML
+└── src/
+    ├── index.js              # Point d'entrée, montage de <App />
+    ├── App.js                # Routes (HashRouter)
+    ├── pages/                # Home, About, HouseForm (fiche logement), NoPage (erreur)
+    ├── components/           # Header, Nav, Footer, Banner, Gallery, Card, Collapse,
+    │                         #   houseForm/ (Carrousel, Host, Rate, Tag, HouseFormView), error/
+    ├── datas/
+    │   ├── logement.json     # Annonces
+    │   └── collapses.json    # Contenu de la page À propos
+    ├── assets/images/        # Logos, bannières, étoiles, flèches
+    └── styles/               # SCSS : app.scss, base/, components/, layout/, utils/
+```
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+### Routes
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+Le routage utilise `HashRouter` : les chemins sont placés après `#` dans l'URL.
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+| Route | Page |
+|---|---|
+| `/` | Redirection vers `/accueil` |
+| `/accueil` | Accueil |
+| `/about` | À propos |
+| `/logement/:id` | Fiche logement |
+| `*` | Page d'erreur |
 
-### `npm run eject`
+## Prérequis
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+- Node.js et npm.
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+## Installation
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+```bash
+git clone https://github.com/Oualid-coder/kasa_P11_2024.git
+cd kasa_P11_2024
+npm install
+```
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+## Lancement
 
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+```bash
+npm start         # serveur de développement
+npm run build     # build de production dans build/
+```
